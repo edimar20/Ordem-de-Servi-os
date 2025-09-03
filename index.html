@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ordem de Serviço</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="JavaScript.js"></script>
+</head>
+
+<body>
+  <div id="loginPage">
+    <form id="loginForm">
+      <h2>Login</h2>
+      <input type="text" id="usuario" placeholder="Usuário" /><br><br>
+      <input type="password" id="senha" placeholder="Senha" /><br><br>
+      <button type="button" onclick="validarLogin()">Entrar</button><br><br>
+      <button type="button" onclick="mostrarCadastro()">Criar Cadastro</button>
+    </form>
+
+    <form id="cadastroForm" style="display:none;">
+      <h2>Criar Cadastro</h2>
+      <input type="text" id="novoUsuario" placeholder="Novo Usuário" /><br><br>
+      <input type="password" id="novaSenha" placeholder="Senha" /><br><br>
+      <input type="password" id="confirmaSenha" placeholder="Confirmar Senha" /><br><br>
+      <button type="button" onclick="criarCadastro()">Cadastrar</button>
+      <button type="button" onclick="mostrarLogin()">Voltar ao Login</button>
+    </form>
+  </div>
+
+  <div id="mainContent" style="display:none;">
+    <!-- Menu -->
+    <div class="menu">
+      <button id="btnAbrirForm">Nova OS</button>
+      <button id="btnAbrirHistorico">Histórico</button>
+      <button id="btnLogout">Sair</button>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="container" id="pgForm">
+      <h2 class="h22">ORDEM DE SERVIÇO</h2>
+      <div class="form-group"><label>Nº da OS:</label><input type="text" id="numOS" /></div>
+      <div class="form-group"><label>Data:</label><input type="date" id="dataOS" /></div>
+      <div class="form-group"><label>Solicitante:</label><input type="text" id="solicitante" /></div>
+      <div class="form-group"><label>Técnico Responsável:</label><input type="text" id="tecnico" /></div>
+      <div class="form-group"><label>Local do Serviço:</label><input type="text" id="local" /></div>
+      <div class="form-group"><label>Descrição do Serviço:</label><textarea id="descricao"></textarea></div>
+      <div class="form-group"><label>Equipamentos:</label><textarea id="equipamentos"></textarea></div>
+      <div class="form-group"><label>Peças Substituídas:</label><textarea id="pecas"></textarea></div>
+      <div class="form-group"><label>Problemas e Soluções:</label><textarea id="problemas"></textarea></div>
+      <div class="form-group"><label>Observações:</label><textarea id="observacoes"></textarea></div>
+
+      <div class="assinaturas">
+        <div><label>Assinatura do Técnico:</label><input type="text" id="assinTecnico" /></div>
+        <div><label>Assinatura do Cliente:</label><input type="text" id="assinCliente" /></div>
+      </div>
+      <button id="btnProxima">Confirmar</button>
+    </div>
+
+    <!-- CONFIRMAÇÃO -->
+    <div class="container" id="pgConfirmacao" style="display:none;">
+      <h2 class="h22">ORDEM DE SERVIÇO</h2>
+      <div class="form-group"><label>Nº da OS:</label><div id="numOS2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Data:</label><div id="dataOS2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Solicitante:</label><div id="solicitante2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Técnico:</label><div id="tecnico2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Local:</label><div id="local2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Descrição:</label><div id="descricao2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Equipamentos:</label><div id="equipamentos2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Peças:</label><div id="pecas2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Problemas:</label><div id="problemas2" class="confirm-text"></div></div>
+      <div class="form-group"><label>Observações:</label><div id="observacoes2" class="confirm-text"></div></div>
+      <div class="assinaturas">
+        <div><label>Técnico:</label><div id="assinTecnico2" class="confirm-text"></div></div>
+        <div><label>Cliente:</label><div id="assinCliente2" class="confirm-text"></div></div>
+      </div>
+      <button id="btnVoltar">Voltar</button>
+      <button id="btnGerarPDF">Gerar PDF</button>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="pgHistorico" style="display:none;">
+      <h2>Histórico de Ordens de Serviço</h2>
+      <button id="btnLimparHistorico">Limpar Histórico</button>
+      <table id="tabelaHistorico">
+        <thead>
+          <tr>
+            <th>Nº OS</th><th>Data</th><th>Solicitante</th><th>Técnico</th><th>Local</th><th>Descrição</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button id="btnVoltarHistorico">Voltar</button>
+    </div>
+  </div>
+</body>
+</html>

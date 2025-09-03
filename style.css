@@ -1,0 +1,213 @@
+/* Fundo da página */
+body { 
+ background: linear-gradient(to bottom right, #fff176, #f8bbd0, #b3e5fc);
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+
+/* Container geral */
+.container {
+  width: 100vh;
+  max-width: 800px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+/* Títulos */
+h2 {
+  font-family: Menlo, monospace;
+  color: #ffffff;
+  text-align: center;
+  margin: 20px;
+  /* Sombra no texto */
+  text-shadow: 2px 2px 1px #00000099;
+  padding: 10px 0;
+}
+.h22 {
+
+  font-family: Menlo, monospace;
+  color: #000000;
+  text-align: center;
+  margin: 20px;
+  /* Sombra no texto */
+  text-shadow: 5px 2px 1px #3e3e3e99;
+  padding: 10px 0;
+  font-size: 2.5rem; /* Tamanho maior para destaque */
+}
+
+/* Grupos de formulário */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Ajuste para o textarea */
+textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* Estilo para assinaturas lado a lado */
+.assinaturas {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Estilo dos botões */
+button {
+  padding: 10px;
+  width: 100%;
+  max-width: 200px;
+  background-color: #28485e;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #3b6584;
+}
+
+/* Página de Login */
+/* Página de Login */
+#loginPage {
+  text-align: center;
+  width: 400px;
+  /* Largura fixa */
+  height: 400px;
+  /* Altura fixa */
+  margin: 0 auto;
+  /* Centraliza horizontalmente */
+  position: absolute;
+  /* Posicionamento fixo */
+  top: 50%;
+  /* Posiciona verticalmente no meio da tela */
+  left: 50%;
+  /* Posiciona horizontalmente no meio da tela */
+  transform: translate(-50%, -50%);
+  /* Ajusta para garantir que o quadrado esteja centralizado */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-image: url("login2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /*background-color: rgba(0, 0, 0, 0.5); /* Sobreposição escura */
+  border-radius: 10px;
+  /* Bordas arredondadas para o quadrado */
+}
+
+#loginPage input {
+  margin-bottom: 10px;
+  width: 100%;
+  /* Largura do input ajustada para ser responsiva */
+  max-width: 300px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border-radius: 20px;
+}
+
+
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.menu button {
+  flex: 1 1 auto;
+  min-width: 120px;
+  max-width: 200px;
+  padding: 10px;
+}
+
+
+
+/* Histórico */
+#pgHistorico {
+  display: none;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+#pgHistorico table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#pgHistorico th,
+#pgHistorico td {
+  padding: 8px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+#pgHistorico tr {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Estilo de texto de confirmação */
+.confirm-text {
+  padding: 8px;
+  background: #f7f7f7;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+#cadastroForm {
+  height: 500px;
+  width: 60%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#cadastroForm input {
+  margin-bottom: 10px;
+  width: 90%;
+  max-width: 300px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 5px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 1rem;
+}
